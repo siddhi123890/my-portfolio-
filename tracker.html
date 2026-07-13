@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Problem Tracker — A LeetCode-style problem tracker with filtering, sorting, and progress tracking.">
+  <title>Problem Tracker — Siddhi</title>
+
+  <link rel="stylesheet" href="css/shared.css?v=2">
+  <link rel="stylesheet" href="css/tracker.css?v=2">
+</head>
+<body>
+
+  <!-- ═══ Top Gradient Accent Line ═══ -->
+  <div class="gradient-line" aria-hidden="true"></div>
+
+  <!-- ═══ Gradient Mesh Background ═══ -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
+    <div class="mesh-blob blob-4"></div>
+  </div>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="nav scrolled" id="main-nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Siddhi</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#about" class="nav-link">About</a>
+        <a href="index.html#projects" class="nav-link">Projects</a>
+        <a href="notes.html" class="nav-link">Notes</a>
+        <a href="tracker.html" class="nav-link active">Tracker</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-mobile-overlay" id="mobile-overlay"></div>
+  <div class="nav-mobile-menu" id="mobile-menu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="index.html#about" class="nav-link">About</a>
+    <a href="index.html#projects" class="nav-link">Projects</a>
+    <a href="notes.html" class="nav-link">Notes</a>
+    <a href="tracker.html" class="nav-link active">Tracker</a>
+    <a href="index.html#contact" class="nav-link">Contact</a>
+  </div>
+
+  <!-- ═══ Page Content ═══ -->
+  <div class="page-content">
+    <div class="tracker-app">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="tracker-header">
+          <div class="tracker-header-left">
+            <h1>
+              <span class="header-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </span>
+              Problem <span class="gradient-text">Tracker</span>
+            </h1>
+            <p class="header-subtitle">Track your LeetCode progress</p>
+          </div>
+          <button class="btn-add-problem" id="btn-add-problem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Problem
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-value total" id="stat-total">0</span>
+            <span class="stat-title">Total</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value solved" id="stat-solved">0</span>
+            <span class="stat-title">Solved</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value attempted" id="stat-attempted">0</span>
+            <span class="stat-title">Attempted</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value todo" id="stat-todo">0</span>
+            <span class="stat-title">Todo</span>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">Topic</span>
+            <select class="filter-select" id="filter-topic">
+              <option value="">All Topics</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Difficulty</span>
+            <select class="filter-select" id="filter-difficulty">
+              <option value="">All</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Status</span>
+            <select class="filter-select" id="filter-status">
+              <option value="">All</option>
+              <option value="solved">Solved</option>
+              <option value="attempted">Attempted</option>
+              <option value="todo">Todo</option>
+            </select>
+          </div>
+          <div class="search-wrapper">
+            <svg class="search-icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="filter-search" id="filter-search" placeholder="Search problems...">
+          </div>
+          <button class="filter-clear" id="filter-clear">✕ Clear</button>
+        </div>
+
+        <!-- Table -->
+        <div class="problems-table-wrapper">
+          <table class="problems-table">
+            <thead>
+              <tr>
+                <th data-sort="name">Problem <span class="sort-arrow">↕</span></th>
+                <th data-sort="difficulty">Difficulty <span class="sort-arrow">↕</span></th>
+                <th data-sort="status">Status <span class="sort-arrow">↕</span></th>
+                <th class="col-tags">Topics</th>
+                <th class="col-date" data-sort="dateAdded">Date <span class="sort-arrow">↕</span></th>
+                <th style="width: 70px;"></th>
+              </tr>
+            </thead>
+            <tbody id="problems-tbody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+          <div class="table-footer">
+            <span id="table-footer-info">0 problems</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-left">
+            <span class="footer-name">Siddhi</span>
+            <span class="footer-tagline">AI/ML Engineer & Developer</span>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/siddharth" target="_blank" rel="noopener" class="footer-link">GitHub</a>
+            <a href="https://linkedin.com/in/siddharth" target="_blank" rel="noopener" class="footer-link">LinkedIn</a>
+            <a href="mailto:hello@siddharth.dev" class="footer-link">Email</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">Designed & built by Siddhi · <span class="mono">2025</span></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══ Add/Edit Modal ═══ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Problem</h3>
+        <button class="modal-close" id="modal-close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="problem-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="input-name">Problem Name *</label>
+            <input type="text" id="input-name" placeholder="e.g. Two Sum" required>
+          </div>
+          <div class="form-group">
+            <label for="input-url">LeetCode URL</label>
+            <input type="url" id="input-url" placeholder="https://leetcode.com/problems/...">
+          </div>
+          <div class="modal-row">
+            <div class="form-group">
+              <label for="input-difficulty">Difficulty</label>
+              <select id="input-difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="input-status">Status</label>
+              <select id="input-status">
+                <option value="todo">Todo</option>
+                <option value="attempted">Attempted</option>
+                <option value="solved">Solved</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Topics</label>
+            <div class="tags-input-wrapper" id="tags-wrapper">
+              <input type="text" class="tags-input" id="tags-input" placeholder="Type and press Enter...">
+            </div>
+            <div class="quick-tags" id="quick-tags">
+              <button type="button" class="quick-tag">Arrays</button>
+              <button type="button" class="quick-tag">Strings</button>
+              <button type="button" class="quick-tag">Hash Map</button>
+              <button type="button" class="quick-tag">DP</button>
+              <button type="button" class="quick-tag">Trees</button>
+              <button type="button" class="quick-tag">Graphs</button>
+              <button type="button" class="quick-tag">Two Pointers</button>
+              <button type="button" class="quick-tag">Stack</button>
+              <button type="button" class="quick-tag">Binary Search</button>
+              <button type="button" class="quick-tag">Sliding Window</button>
+              <button type="button" class="quick-tag">DFS</button>
+              <button type="button" class="quick-tag">BFS</button>
+              <button type="button" class="quick-tag">Greedy</button>
+              <button type="button" class="quick-tag">Backtracking</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="input-notes">Notes</label>
+            <textarea id="input-notes" placeholder="Key insights, approach, time complexity..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('modal-overlay').classList.remove('visible')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/shared.js?v=2"></script>
+  <script src="js/tracker.js?v=2"></script>
+</body>
+</html>
